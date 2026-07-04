@@ -29,6 +29,7 @@ async function loadAlbums() {
             <th>Title</th>
             <th>Artist</th>
             <th>Price</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -40,6 +41,7 @@ async function loadAlbums() {
               <td>${album.title}</td>
               <td>${album.artist}</td>
               <td>$${Number(album.price).toFixed(2)}</td>
+              <td><button type="button" class="delete-btn" data-id="${album.id}">Delete</button></td>
             </tr>`
             )
             .join("")}
@@ -79,8 +81,35 @@ async function addAlbum(event) {
   await loadAlbums();
 }
 
+async function deleteAlbum(id) {
+  const response = await fetch(`${API_BASE}/albums/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    return;
+  }
+
+  await loadAlbums();
+}
+
+async function handleAlbumsClick(event) {
+  const button = event.target.closest(".delete-btn");
+  if (!button) {
+    return;
+  }
+
+  const id = button.dataset.id;
+  if (!id) {
+    return;
+  }
+
+  await deleteAlbum(id);
+}
+
 function initPage() {
   loadAlbums();
+  document.getElementById("allAlbums").addEventListener("click", handleAlbumsClick);
   document.getElementById("albumForm").addEventListener("submit", addAlbum);
 }
 
