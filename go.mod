@@ -1,4 +1,4 @@
-module example/web-service-gin
+module github.com/valtterisa/go-tutorial
 
 go 1.25.0
 

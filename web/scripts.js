@@ -47,7 +47,7 @@ async function loadAlbums() {
       </table>`;
   } catch {
     container.innerHTML =
-      "<p>Could not load albums. Start the server with <code>go run .</code>, then open <a href=\"http://localhost:8080\">http://localhost:8080</a>.</p>";
+      "<p>Could not load albums. Start the server with <code>go run ./cmd/server</code>, then open <a href=\"http://localhost:8080\">http://localhost:8080</a>.</p>";
   }
 }
 
