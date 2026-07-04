@@ -1,0 +1,29 @@
+# Binaries
+/server
+/web-service-gin
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test & coverage
+*.test
+*.out
+coverage.html
+
+# Go workspace
+go.work
+go.work.sum
+
+# Environment
+.env
+.env.*
+
+# OS
+.DS_Store
+
+# Editor
+.idea/
+*.swp
+*.swo
